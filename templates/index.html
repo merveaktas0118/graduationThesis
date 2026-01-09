@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kuyumcu Takip | Müşteriler</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>💎 Kuyumcu Takip Sistemi</h1>
+
+    <!-- MÜŞTERİ EKLE -->
+    <div class="card">
+        <h2>Müşteri Ekle</h2>
+        <form method="POST">
+            <input name="name" placeholder="Müşteri adı" required>
+            <button type="submit">➕ Ekle</button>
+        </form>
+    </div>
+
+    <!-- MÜŞTERİ LİSTESİ -->
+    <div class="card">
+        <h2>Müşteriler</h2>
+
+        {% if customers %}
+            <table>
+                <tr>
+                    <th>Ad</th>
+                    <th>İşlem</th>
+                </tr>
+                {% for c in customers %}
+                <tr>
+                    <td>{{ c[1] }}</td>
+                    <td>
+                        <a href="/customer/{{ c[0] }}">📂 Detay</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Henüz müşteri yok.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

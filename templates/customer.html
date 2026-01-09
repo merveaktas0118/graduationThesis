@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Müşteri Detay</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- KAYIT EKLE -->
+    <div class="card">
+        <h2>Altın Kaydı Ekle</h2>
+
+        <form method="POST" action="/record/add/{{ customer_id }}">
+            <select name="record_type" required>
+                <option value="Borç">Borç</option>
+                <option value="Emanet">Emanet</option>
+            </select>
+
+            <select name="gold_type" required>
+                <option value="24">24 Ayar</option>
+                <option value="22">22 Ayar</option>
+                <option value="18">18 Ayar</option>
+            </select>
+
+            <input name="gram" placeholder="Gram" required>
+            <input name="note" placeholder="Not">
+
+            <button type="submit">💾 Kaydet</button>
+        </form>
+    </div>
+
+    <!-- ÖZET -->
+    <div class="card">
+        <p><b>Toplam Borç:</b> {{ total_borc }} TL</p>
+        <p><b>Toplam Emanet:</b> {{ total_emanet }} TL</p>
+    </div>
+
+    <!-- KAYITLAR -->
+    <div class="card">
+        <h2>Kayıtlar</h2>
+
+        {% if records %}
+        <table>
+            <tr>
+                <th>Tür</th>
+                <th>Ayar</th>
+                <th>Gram</th>
+                <th>Not</th>
+                <th>İşlem</th>
+            </tr>
+
+            {% for r in records %}
+            <tr>
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }} Ayar</td>
+                <td>{{ r[3] }} gr</td>
+                <td>{{ r[4] }}</td>
+                <td>
+                    <a href="/record/delete/{{ r[0] }}/{{ customer_id }}"
+                       onclick="return confirm('Bu kayıt silinsin mi?')">
+                        ❌
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>Henüz kayıt yok.</p>
+        {% endif %}
+    </div>
+
+    <!-- MÜŞTERİ SİL -->
+    <div class="card">
+        <a href="/customer/delete/{{ customer_id }}"
+           onclick="return confirm('Müşteri ve tüm kayıtları silinsin mi?')"
+           style="color:red;">
+           🗑 Müşteriyi Sil
+        </a>
+    </div>
+
+    <a href="/">← Geri Dön</a>
+
+</div>
+
+</body>
+</html>
